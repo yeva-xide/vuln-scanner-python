@@ -7,9 +7,14 @@ from models import Scan, ScanResult, Package
 
 app = FastAPI()
 
+@app.get("/ping")
+def ping():
+    
+    return {"ok": True}
 
 @app.post("/scan")
 def scan(txt_file: UploadFile = None, xml_file: UploadFile = None):
+    print("txt_file:", txt_file, "xml_file:", xml_file)
     decoded_txt = io.StringIO(txt_file.file.read().decode("utf-8-sig")) if txt_file else None
 
     summaries = scan_packages(
